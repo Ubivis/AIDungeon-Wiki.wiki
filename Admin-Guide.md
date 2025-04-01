@@ -295,7 +295,7 @@ gemini:
 ```
 
 - `apiKey`: Your Google Gemini API key (**required** for AI dungeon generation)
-- `model`: Gemini model to use (see [[Gemini API Setup](https://claude.ai/chat/gemini-api-setup.md)](./gemini-api-setup.md) for available models)
+- `model`: Gemini model to use (see Gemini API Setup for available models)
 - `timeoutSeconds`: Timeout (in seconds) for API calls
 - `maxTokens`: Maximum tokens for Gemini response
 - Dynamic model selection (optional):
@@ -1582,7 +1582,7 @@ This guide addresses common issues that may arise when using the AIDungeon plugi
 
 3. **Incorrect Permission Syntax**
    - **Solution**: Double-check the format of the permission node
-   - **Solution**: Refer to the [[Admin Commands](https://claude.ai/chat/commands.md)](./commands.md) page for permission nodes
+   - **Solution**: Refer to the Admin Commands page for permission nodes
 
 ## Performance Issues
 
