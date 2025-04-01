@@ -1397,4 +1397,283 @@ This guide addresses common issues that may arise when using the AIDungeon plugi
 **Possible Causes and Solutions**:
 
 1. **Invalid MySQL Credentials**
-   - **
+   - **Error**: `Access denied for user` or `Communications link failure`
+   - **Solution**: Check username, password, and database name in config.yml
+   - **Solution**: Ensure the MySQL user has appropriate permissions
+
+2. **MySQL Server Unavailable**
+   - **Error**: `Connection refused` or `Connection timed out`
+   - **Solution**: Verify MySQL server is running and accessible from your Minecraft server
+   - **Solution**: Check firewall settings if MySQL is on a different machine
+
+3. **SQLite File Permission Issues**
+   - **Error**: `Failed to open database file` or `Permission denied`
+   - **Solution**: Ensure the server process has write permissions to the plugins directory
+   - **Solution**: Check if antivirus software is blocking file operations
+
+4. **Database File Corruption**
+   - **Error**: `Database disk image is malformed`
+   - **Solution**: Stop the server, remove the SQLite database file, and restart
+
+### Gemini API Issues
+
+**Symptoms**: Dungeons generate with basic layouts, fallback generation is used.
+
+**Possible Causes and Solutions**:
+
+1. **Missing or Invalid API Key**
+   - **Error**: `No Gemini API key provided` or `Gemini API request failed with status code: 403`
+   - **Solution**: Check if you've added a valid API key in the config.yml file
+   - **Solution**: Verify the API key in Google AI Studio dashboard
+
+2. **API Quota Exceeded**
+   - **Error**: `Gemini API request failed with status code: 429`
+   - **Solution**: Check your quota usage in Google AI Studio
+   - **Solution**: Consider upgrading your API plan
+
+3. **Network Connectivity Issues**
+   - **Error**: `Connection timed out` or `Unable to resolve host`
+   - **Solution**: Verify your server can access external APIs
+   - **Solution**: Check if a firewall is blocking outbound connections
+
+4. **API Timeout Issues**
+   - **Error**: `Timeout waiting for Gemini API response`
+   - **Solution**: Increase `timeoutSeconds` in the config (especially for gemini-2.5-pro-experimental)
+   - **Solution**: Switch to a faster model during peak times
+
+## Dungeon Generation Issues
+
+### Dungeons Not Spawning
+
+**Symptoms**: No dungeons appear in the world despite exploration.
+
+**Possible Causes and Solutions**:
+
+1. **Low Spawn Chance**
+   - **Solution**: Increase `dungeonSpawnChance` in the config
+   - **Solution**: Check biome weights for your world's predominant biomes
+
+2. **Dungeon Density Limits**
+   - **Solution**: Check if you've reached `maxDungeonsPerRegion` limit
+   - **Solution**: Explore new areas further from existing dungeons
+
+3. **Player Presence during Generation**
+   - **Solution**: Dungeons won't generate when players are nearby (to avoid seeing the generation)
+   - **Solution**: Use `/aid pending` to check for locations awaiting generation
+   - **Solution**: Have players explore an area, then leave it for a while
+
+4. **World Type or Dimension Issues**
+   - **Solution**: Verify `allowInOtherDimensions` is true if trying to generate in Nether/End
+   - **Solution**: Some custom world types may not be compatible
+
+### Malformed Dungeons
+
+**Symptoms**: Dungeons appear but have missing rooms, floating blocks, or disconnected sections.
+
+**Possible Causes and Solutions**:
+
+1. **Complex Terrain Interactions**
+   - **Solution**: Adjust `maxRoomOffset` to reduce spread between rooms
+   - **Solution**: Enable debug logging to check for terrain-related errors
+
+2. **Generation Interruptions**
+   - **Solution**: Check if there were server crashes during generation
+   - **Solution**: Ensure TPS was stable during generation
+
+3. **Conflicting Plugins**
+   - **Solution**: Test for conflicts with other world generation or terrain modification plugins
+   - **Solution**: Disable suspect plugins and test again
+
+### Dungeon Collapse Issues
+
+**Symptoms**: Dungeons don't collapse properly after exploration.
+
+**Possible Causes and Solutions**:
+
+1. **Collapse Feature Disabled**
+   - **Solution**: Check if `collapseAfterExploration` is set to true
+
+2. **Collapse Delay Not Elapsed**
+   - **Solution**: Verify `collapseDelay` setting and wait the configured time
+   - **Solution**: Use `/aid collapse <dungeonId>` to force collapse
+
+3. **Plugin Reload or Server Restart**
+   - **Solution**: Scheduled collapses might be lost on plugin reload
+   - **Solution**: Manually trigger collapse with `/aid collapse <dungeonId>`
+
+4. **Performance Throttling**
+   - **Solution**: The plugin limits concurrent collapses; check for a backlog
+   - **Solution**: Adjust `maxConcurrentCollapses` if needed
+
+## Boss and Mob Issues
+
+### Custom Mobs Not Spawning
+
+**Symptoms**: Dungeons use vanilla mobs instead of configured custom mobs.
+
+**Possible Causes and Solutions**:
+
+1. **Custom Mob Plugin Not Detected**
+   - **Solution**: Verify the specified plugin (MythicMobs, etc.) is installed and enabled
+   - **Solution**: Check plugin load order; custom mob plugins should load before AIDungeon
+
+2. **Incorrect Mob IDs**
+   - **Solution**: Double-check mob IDs in the configuration match exactly with the mob plugin
+   - **Solution**: Enable `logCustomMobs` in debug settings to see resolution attempts
+
+3. **Theme/Biome Mismatch**
+   - **Solution**: Ensure mobs are configured for the correct biome and dungeon theme
+   - **Solution**: Add appropriate themes to the mob configuration
+
+4. **Plugin Version Incompatibility**
+   - **Solution**: Update custom mob plugins to versions compatible with your server
+
+### Boss Behavior Issues
+
+**Symptoms**: Bosses don't use abilities or behave incorrectly.
+
+**Possible Causes and Solutions**:
+
+1. **Ability Configuration**
+   - **Solution**: Check ability cooldowns and triggers in the mob plugin's configuration
+   - **Solution**: Adjust `abilityCooldown` in bosses section of config
+
+2. **Entity Limitations**
+   - **Solution**: Some abilities may be constrained by vanilla entity limitations
+   - **Solution**: Verify your mob plugin can override vanilla AI for the base entity type
+
+3. **Performance Throttling**
+   - **Solution**: Boss abilities might be throttled during server lag
+   - **Solution**: Consider simplifying boss mechanics if server struggles to handle them
+
+## Command and Permission Issues
+
+### Commands Not Working
+
+**Symptoms**: Commands return "Unknown command" or don't function as expected.
+
+**Possible Causes and Solutions**:
+
+1. **Plugin Not Enabled**
+   - **Solution**: Check the server console to verify AIDungeon loaded successfully
+   - **Solution**: Try `/plugins` to see if AIDungeon is listed
+
+2. **Command Syntax**
+   - **Solution**: Ensure you're using the correct command format
+   - **Solution**: Try `/aid help` to see available commands
+
+3. **Permission Issues**
+   - **Solution**: Check if you have the required permissions
+   - **Solution**: Try running commands as server operator (OP)
+
+### Permission Issues
+
+**Symptoms**: "You don't have permission" errors when using commands.
+
+**Possible Causes and Solutions**:
+
+1. **Missing Permissions**
+   - **Solution**: Grant the required permission node
+   - **Solution**: For admin commands, grant `aidungeon.admin` or specific permission nodes
+
+2. **Permission Plugin Conflicts**
+   - **Solution**: Check for conflicts with permission plugins
+   - **Solution**: Try temporarily OPing the user to test if it's a permission issue
+
+3. **Incorrect Permission Syntax**
+   - **Solution**: Double-check the format of the permission node
+   - **Solution**: Refer to the [[Admin Commands](https://claude.ai/chat/commands.md)](./commands.md) page for permission nodes
+
+## Performance Issues
+
+### Lag During Dungeon Generation
+
+**Symptoms**: Server lag spikes when dungeons are being generated.
+
+**Possible Causes and Solutions**:
+
+1. **Block Placement Rate**
+   - **Solution**: Lower `blocksPerTick` in the performance section
+   - **Solution**: Enable `adaptiveGeneration` to throttle during high server load
+
+2. **Concurrent Generation**
+   - **Solution**: Set `maxConcurrentGeneration` to 1
+   - **Solution**: Space out dungeon generation using scheduled scans
+
+3. **Complex Dungeons**
+   - **Solution**: Reduce `maxRoomsPerDungeon` and `maxRoomSize`
+   - **Solution**: Use a faster AI model (gemini-1.5-flash) during peak hours
+
+### Memory Usage Issues
+
+**Symptoms**: Increasing memory usage over time, possibly leading to crashes.
+
+**Possible Causes and Solutions**:
+
+1. **Uncollapsed Dungeons**
+   - **Solution**: Ensure `collapseAfterExploration` is enabled
+   - **Solution**: Manually collapse unused dungeons with `/aid collapse`
+
+2. **Database Growth**
+   - **Solution**: Monitor database size, especially for SQLite
+   - **Solution**: Consider periodic cleanup of very old dungeon data
+
+3. **Memory Leaks**
+   - **Solution**: Ensure you're using the latest version of the plugin
+   - **Solution**: Monitor memory usage patterns and report persistent issues
+
+## Logging and Diagnostics
+
+### Enabling Debug Logging
+
+To help diagnose issues, enable debug logging in the config:
+
+```yaml
+debug:
+  # Enable debug logging
+  enabled: true
+  # Log dungeon generation steps
+  logGeneration: true
+  # Log API calls
+  logApiCalls: true
+  # Log database operations
+  logDatabase: true
+  # Log custom mob resolution
+  logCustomMobs: true
+```
+
+After enabling debug logging:
+1. Restart the server or reload the plugin
+2. Reproduce the issue
+3. Check the server log for detailed information
+4. Disable debug logging when finished to avoid log file bloat
+
+### Reading Log Files
+
+Key information to look for in logs:
+
+1. **Error messages**: Lines containing "ERROR" or "SEVERE"
+2. **Dungeon generation events**: Messages about dungeon creation or API calls
+3. **Database queries**: Information about database operations
+4. **Custom mob resolution**: Details about mob plugin integration
+
+### Collecting Diagnostics for Support
+
+When seeking help, provide:
+
+1. **Plugin version**: Output of `/version AIDungeon`
+2. **Server information**: Version, platform (Paper, Spigot, etc.)
+3. **Relevant log excerpts**: Errors and context around them
+4. **Configuration**: Your `config.yml` file (with API key removed)
+5. **Steps to reproduce**: Clear sequence of actions that trigger the issue
+
+## Getting Additional Support
+
+If you can't resolve an issue using this guide:
+
+1. **Check for Updates**: Ensure you're using the latest version of AIDungeon
+2. **Community Forums**: Post on the SpigotMC resource discussion
+3. **GitHub Issues**: Report bugs on the official GitHub repository
+4. **Discord Support**: Join the community Discord for direct assistance
+
+Remember to provide detailed information about your issue, including logs and configuration, when seeking help.
