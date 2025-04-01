@@ -2545,14 +2545,14 @@ To contribute to AIDungeon, you will need:
 
 ### Setting Up the Development Environment
 
-1. Fork the repository on GitHub
+1. Fork the repository on GitHub (You will need to ask, to get access to the private repository)
 2. Clone your fork:
    ```
    git clone https://github.com/YOUR-USERNAME/aidungeon.git
    ```
 3. Configure upstream remote:
    ```
-   git remote add upstream https://github.com/UbivisMedia/aidungeon.git
+   git remote add upstream https://github.com/Ubivis/AIDungeon/aidungeon.git
    ```
 4. Create a branch for your changes:
    ```
